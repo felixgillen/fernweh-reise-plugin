@@ -1,0 +1,14 @@
+{
+  "name": "fernweh",
+  "description": "Fernweh travel guide (fernweh.guide): the trip planning plugin for Claude.",
+  "owner": {
+    "name": "Felix Gillen",
+    "url": "https://www.fernweh.guide"
+  },
+  "plugins": [
+    {
+      "name": "fernweh-reise",
+      "source": "./"
+    }
+  ]
+}
