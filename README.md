@@ -60,4 +60,4 @@ Privacy policy: https://www.fernweh.guide/de/datenschutz#ki-assistent-konnektor
 Support: https://www.fernweh.guide/de/ki-assistent · mail@felix-gillen.de
 
 This repository is a mirror of `plugins/fernweh-reise` in the Fernweh
-repository and is updated automatically; changes are made there.
+repository; changes are made there and copied over.
