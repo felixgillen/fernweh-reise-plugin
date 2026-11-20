@@ -57,7 +57,7 @@ The assistant only sees what it asks the tools for: the public guide, your
 trips and your saved list. Disconnect at any time in your Fernweh profile.
 Privacy policy: https://www.fernweh.guide/de/datenschutz#ki-assistent-konnektor
 
-Support: https://www.fernweh.guide/de/ki-assistent · mail@felix-gillen.de
+Support: https://www.fernweh.guide/de/ki-assistent · info@fernweh.guide
 
 This repository is a mirror of `plugins/fernweh-reise` in the Fernweh
 repository; changes are made there and copied over.
