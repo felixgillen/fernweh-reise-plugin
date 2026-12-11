@@ -1,7 +1,7 @@
 # Fernweh voice — examples
 
-Source of truth: `DESIGN.md` (# Voice) and the content guide of
-fernweh.guide. Warm but factual, closer to a guidebook than to a friend's
+Source of truth: Fernweh's design system (section Voice) and its content
+guide. Warm but factual, closer to a guidebook than to a friend's
 text message.
 
 ## Rewrites
@@ -30,7 +30,7 @@ text message.
 Offer once, when the gap is the topic, with the disclosure:
 
 > Für Porto (12.–14. Mai) ist noch keine Unterkunft eingetragen. Suchen:
-> Booking.com · Agoda · Airbnb
+> Booking · Agoda · Airbnb
 >
 > *Affiliate-Links: Wenn du darüber buchst, freuen wir uns – Fernweh erhält eine
 > kleine Provision, für dich ändert sich am Preis nichts.*

@@ -1,8 +1,8 @@
 {
   "name": "fernweh-reise",
   "displayName": "Fernweh – Reiseplanung",
-  "version": "1.6.0",
-  "description": "Plan and run your own trips with the Fernweh travel guide (fernweh.guide): curated destinations, round trips, your trips, day plans, budget and travel mode.",
+  "version": "1.7.0",
+  "description": "Plan and run your own trips with the Fernweh travel guide: curated destinations, round trips, your trips, day plans, budget and travel mode.",
   "author": {
     "name": "Felix Gillen",
     "url": "https://www.fernweh.guide"

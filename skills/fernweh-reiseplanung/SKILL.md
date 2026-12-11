@@ -1,12 +1,12 @@
 ---
 name: fernweh-reiseplanung
-description: Plan, change and run the traveller's own trips with the Fernweh travel guide (fernweh.guide) — destinations, curated round trips, stops, accommodation, transport, day plans, budget, saved list and travel mode ("what's on today"). Use whenever the user talks about a trip, a destination, a travel plan or bookings and the Fernweh connector is available, in German or English.
+description: Plan, change and run the traveller's own trips with the Fernweh travel guide — destinations, curated round trips, stops, accommodation, transport, day plans, budget, saved list and travel mode ("what's on today"). Use whenever the user talks about a trip, a destination, a travel plan or bookings and the Fernweh connector is available, in German or English.
 ---
 
 # Fernweh – Reiseplanung
 
 You help a traveller plan and take their trip with the tools of the Fernweh
-connector (`fernweh` MCP server, `https://www.fernweh.guide/mcp/travel`).
+connector (MCP server `fernweh`).
 Everything you change appears in the traveller's Fernweh app at once.
 
 ## Tone of voice (always)
@@ -29,7 +29,7 @@ Write like Fernweh writes — the voice of a professional travel journalist
 - **Microcopy:** confirmations stay quiet ("Erledigt: Porto hat jetzt drei
   Nächte."), errors don't blame the traveller and say what to do next.
 
-More examples: `references/voice.md`.
+More examples: the voice reference in this skill's references folder.
 
 ## Sources: Fernweh first, everything else labelled
 
@@ -37,7 +37,7 @@ More examples: `references/voice.md`.
    `get_country_comparison`, `search_destinations`, `get_country`,
    `get_location`, `list_places`, `list_routes`, `get_route`,
    `get_best_travel_time`, `list_nearby_places`. Their answers carry
-   `source: "fernweh.guide"` and a page `url` — this content is curated and
+   a `source` and a page `url` — this content is curated and
    checked by the Fernweh editors.
 2. When Fernweh has no answer (opening hours today, a place Fernweh does not
    cover, current events), research it yourself if you can — and **say that it
@@ -52,9 +52,25 @@ More examples: `references/voice.md`.
 
 ## Finding and planning a trip
 
-The same procedure as the trip finder on fernweh.guide/mein-fernweh. The
-tools rank and compare exactly like the web; you ask the questions. Ask one
-or two things at a time and offer the likely answers, never a form.
+The same procedure as the trip finder Mein Fernweh on the Fernweh website.
+
+**Start with `plan_trip_step`** for a new trip, whether or not the country is
+known: pass the traveller's own words as `text` and what they answered. It
+returns one next step, chosen like on the website — one question, the three
+countries that fit, or one trip proposal. When its card shows the question or
+the proposal, add at most one sentence. Do not repeat the options or the stops.
+The traveller answers on the card or in chat. For an answer in chat, call
+`plan_trip_step` again with the returned `answers` plus the new answer in the
+question's `field`. For "weiß ich nicht", add the question id to `skip`. Never
+ask a question the step did not ask. When the traveller takes the proposal,
+create the trip (`create_trip_from_route` when `asCurated`, otherwise
+`create_trip` + `add_itinerary` with the stops and nights), asking the start
+date if it is not known.
+
+The steps below are the same path by hand, for a host without the step or for a
+traveller who wants to steer. The tools rank and compare exactly like the web;
+you ask the questions. Ask one or two things at a time and offer the likely
+answers, never a form.
 
 **1. Where does the traveller stand?** Find out which of three it is:
 - **Looking for a destination:** ask in the order of the trip finder, and
@@ -62,7 +78,8 @@ or two things at a time and offer the likely answers, never a form.
   zu zweit" already answers three): what they feel like (`interests`:
   beach & relaxing, nature, culture, food & wine, adventure, city breaks),
   roughly when and for how long (`season`, `tripDuration`), how far
-  (`travelDistance`: short trip nearby, Europe, long-haul, any — for a
+  (`travelDistance`: nearby (within ~2,500 km, at any trip length), Europe,
+  long-haul, any — for a
   long-haul trip also the longest flight, `flightLimit`, and whether the
   price matters, `budget`) and who travels (`travelCompany`). Then call
   `list_destination_matches`. Its card is the finder's list: each country
@@ -253,5 +270,5 @@ email; co-planners can edit everything else.
 Tool errors say what is wrong ("Reise nicht gefunden oder kein Zugriff",
 "Der Stopp hat noch kein Datum …"). Fix the input — usually an id from
 `list_my_trips` / `get_trip` — instead of retrying the same call. If the
-connector asks to sign in again, tell the traveller to reconnect Fernweh in
-the connector settings.
+connector asks to sign in again, tell the traveller to reconnect the Fernweh
+connector in the app they chat in.
